@@ -19,6 +19,23 @@ func TestCountWords(t *testing.T) {
 	}
 }
 
+func TestCountChars(t *testing.T) {
+	cases := []struct {
+		in   string
+		want int
+	}{
+		{"", 0},
+		{"abc", 3},
+		{"ação", 4},
+		{"olá mundo", 9},
+	}
+	for _, c := range cases {
+		if got := CountChars(c.in); got != c.want {
+			t.Errorf("CountChars(%q) = %d, want %d", c.in, got, c.want)
+		}
+	}
+}
+
 func TestCountLines(t *testing.T) {
 	cases := []struct {
 		in   string
